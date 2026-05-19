@@ -1,0 +1,142 @@
+@import url('https://fonts.cdnfonts.com/css/cinecavd-smallcaps');
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Yuji+Syuku&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-cinecavd: 'CinecavD Smallcaps', sans-serif;
+  --font-sfx: 'Bangers', cursive;
+  --font-manga: 'Zen Kaku Gothic New', sans-serif;
+  --font-brush: 'Yuji Syuku', serif;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ===== MANGA STYLE SYSTEM ===== */
+
+/* Halftone screentone dots */
+@utility halftone {
+  background-image: radial-gradient(#000 1.4px, transparent 1.5px);
+  background-size: 9px 9px;
+}
+
+@utility halftone-soft {
+  background-image: radial-gradient(rgba(0,0,0,0.18) 1.2px, transparent 1.3px);
+  background-size: 10px 10px;
+}
+
+/* Speed / action lines radiating from center */
+@utility speedlines {
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    #000 0deg 1.1deg,
+    transparent 1.1deg 5deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 26%, #000 60%);
+  mask-image: radial-gradient(circle, transparent 26%, #000 60%);
+}
+
+/* Inked manga panel: hard black border + hard offset shadow */
+@utility panel {
+  background: #fff;
+  border: 3px solid #0a0a0a;
+  box-shadow: 7px 7px 0 0 #0a0a0a;
+}
+
+@utility panel-tight {
+  background: #fff;
+  border: 3px solid #0a0a0a;
+  box-shadow: 4px 4px 0 0 #0a0a0a;
+}
+
+/* Big outlined sound-effect text */
+@utility sfx {
+  font-family: 'Bangers', cursive;
+  color: #fff;
+  -webkit-text-stroke: 2px #0a0a0a;
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #0a0a0a;
+  letter-spacing: 0.03em;
+  line-height: 0.9;
+}
+
+/* Speech bubble with a tail */
+@utility bubble {
+  position: relative;
+  background: #fff;
+  border: 3px solid #0a0a0a;
+  border-radius: 26px;
+}
+
+@layer utilities {
+  .bubble::after {
+    content: "";
+    position: absolute;
+    left: 38px;
+    bottom: -22px;
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 26px solid transparent;
+    border-top: 24px solid #0a0a0a;
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    left: 42px;
+    bottom: -16px;
+    z-index: 1;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 18px solid #fff;
+  }
+}
+
+@keyframes ink-pop {
+  0%   { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+  60%  { transform: scale(1.08) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes shudder {
+  0%, 100% { transform: translate(0, 0); }
+  25%      { transform: translate(-1.5px, 1px); }
+  50%      { transform: translate(1.5px, -1px); }
+  75%      { transform: translate(-1px, -1.5px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@layer utilities {
+  .animate-ink-pop { animation: ink-pop 0.45s cubic-bezier(.2,1.4,.4,1) both; }
+  .animate-shudder { animation: shudder 0.4s ease-in-out infinite; }
+  .animate-spin-slow { animation: spin-slow 14s linear infinite; }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #e9e6dd;
+}
+
+#root{
+  width: 100%;
+  height: 100vh;
+  display:flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 2px, transparent 2px 4px),
+    #efece3;
+}

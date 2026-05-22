@@ -7,19 +7,19 @@ function Home({ setSelectedIndex }) {
   }, [])
 
   return (
-    <div className="grid grow grid-cols-1 gap-5 overflow-hidden md:grid-cols-[1.05fr_0.95fr]">
+    <div className="grid min-h-full w-full grid-cols-1 gap-4 md:grid-cols-[1.05fr_0.95fr] md:gap-5 md:overflow-hidden">
 
       {/* LEFT PANEL — the establishing shot */}
-      <div className="panel relative flex flex-col justify-between overflow-hidden p-8">
+      <div className="panel relative flex flex-col justify-between gap-5 overflow-hidden p-5 md:gap-0 md:p-8">
         <div className="speedlines pointer-events-none absolute inset-0 opacity-15" />
 
-        <span className="rotate-[-2deg] self-start border-2 border-[#0a0a0a] bg-[#0a0a0a] px-3 py-1 font-sfx text-base tracking-widest text-white">
+        <span className="rotate-[-2deg] self-start border-2 border-[#0a0a0a] bg-[#0a0a0a] px-3 py-1 font-sfx text-sm tracking-widest text-white md:text-base">
           序章 · THE INTRODUCTION
         </span>
 
         <div className="relative z-10">
-          <p className="font-brush text-lg text-[#e23636]">— and so, the story opens —</p>
-          <h1 className="font-sfx text-[64px] leading-[0.95] tracking-wide md:text-[78px]">
+          <p className="font-brush text-base text-[#e23636] md:text-lg">— and so, the story opens —</p>
+          <h1 className="font-sfx text-[44px] leading-[0.95] tracking-wide sm:text-[58px] md:text-[78px]">
             HELLO,<br />I AM<br />
             <span className="text-[#e23636]">PRATIK MEHTA.</span>
           </h1>
@@ -32,10 +32,10 @@ function Home({ setSelectedIndex }) {
       </div>
 
       {/* RIGHT COLUMN — portrait + dialogue */}
-      <div className="grid grid-rows-[1.4fr_1fr] gap-5 overflow-hidden">
+      <div className="grid grid-rows-[auto_auto] gap-4 md:grid-rows-[1.4fr_1fr] md:gap-5 md:overflow-hidden">
 
         {/* Portrait panel */}
-        <div className="panel relative overflow-hidden">
+        <div className="panel relative min-h-[280px] overflow-hidden md:min-h-0">
           <div className="halftone absolute inset-0 opacity-[0.08]" />
           <img
             src={heroImg}

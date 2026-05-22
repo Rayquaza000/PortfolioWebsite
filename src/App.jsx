@@ -40,13 +40,13 @@ function App({ selectedIndex, setSelectedIndex }) {
     <div className="flex h-full flex-col font-manga text-[#0a0a0a]">
 
       {/* ===== Masthead ===== */}
-      <div className="relative flex items-end justify-between overflow-hidden border-b-[5px] border-[#0a0a0a] bg-[#0a0a0a] px-8 pb-2 pt-3 text-white">
+      <div className="relative flex items-end justify-between overflow-hidden border-b-[5px] border-[#0a0a0a] bg-[#0a0a0a] px-4 py-2 text-white md:px-8 md:pb-2 md:pt-3">
         <div className="speedlines pointer-events-none absolute inset-0 opacity-30" />
-        <div className="relative flex items-baseline gap-4">
-          <span className="font-sfx text-[58px] leading-none tracking-wide">
+        <div className="relative flex items-baseline gap-2 md:gap-4">
+          <span className="font-sfx text-[34px] leading-none tracking-wide sm:text-[46px] md:text-[58px]">
             PRATIK&nbsp;MEHTA
           </span>
-          <span className="font-brush text-2xl text-[#e23636]">漫画</span>
+          <span className="font-brush text-lg text-[#e23636] md:text-2xl">漫画</span>
         </div>
         <div className="relative hidden flex-col items-end leading-tight sm:flex">
           <span className="font-sfx text-xl tracking-widest text-[#e23636]">
@@ -63,14 +63,14 @@ function App({ selectedIndex, setSelectedIndex }) {
       <div className="h-[3px] w-full bg-[#e23636]" />
 
       {/* ===== Body: chapter rail + page ===== */}
-      <div className="flex h-full flex-row overflow-hidden">
+      <div className="flex h-full flex-col overflow-hidden md:flex-row">
 
         {/* Chapter rail (manga is read R→L, so chapters sit on the left as a spine) */}
         <div
-          className="halftone-soft flex w-[210px] shrink-0 flex-col justify-center gap-1 border-r-[5px] border-[#0a0a0a] bg-[#f3f0e7] px-4"
+          className="halftone-soft no-scrollbar flex w-full shrink-0 flex-row items-center gap-2 overflow-x-auto border-b-[5px] border-[#0a0a0a] bg-[#f3f0e7] px-3 py-2 md:w-[210px] md:flex-col md:justify-center md:gap-1 md:overflow-x-visible md:border-b-0 md:border-r-[5px] md:px-4 md:py-0"
           onWheel={handleWheel}
         >
-          <p className="mb-3 rotate-[-2deg] self-start border-2 border-[#0a0a0a] bg-[#e23636] px-2 py-0.5 font-sfx text-sm tracking-widest text-white shadow-[3px_3px_0_#0a0a0a]">
+          <p className="hidden rotate-[-2deg] self-start border-2 border-[#0a0a0a] bg-[#e23636] px-2 py-0.5 font-sfx text-sm tracking-widest text-white shadow-[3px_3px_0_#0a0a0a] md:mb-3 md:block">
             CONTENTS 目次
           </p>
           {CHAPTERS.map((c, key) => {
@@ -79,9 +79,9 @@ function App({ selectedIndex, setSelectedIndex }) {
               <button
                 key={c.name}
                 onClick={() => goTo(key, key > selectedIndex ? 1 : -1)}
-                className={`group relative flex items-center gap-2 border-2 px-3 py-2 text-left transition-all duration-200 ${
+                className={`group relative flex shrink-0 items-center gap-2 border-2 px-3 py-2 text-left transition-all duration-200 md:w-full ${
                   active
-                    ? 'rotate-[-1.5deg] border-[#0a0a0a] bg-[#0a0a0a] text-white shadow-[4px_4px_0_#e23636]'
+                    ? 'border-[#0a0a0a] bg-[#0a0a0a] text-white shadow-[4px_4px_0_#e23636] md:rotate-[-1.5deg]'
                     : 'border-transparent bg-transparent text-[#0a0a0a] hover:border-[#0a0a0a] hover:bg-white'
                 }`}
               >
@@ -97,7 +97,7 @@ function App({ selectedIndex, setSelectedIndex }) {
                     {c.name}
                   </span>
                   <span
-                    className={`text-[9px] uppercase tracking-[0.2em] ${
+                    className={`hidden text-[9px] uppercase tracking-[0.2em] md:block ${
                       active ? 'text-white/60' : 'text-[#0a0a0a]/50'
                     }`}
                   >
@@ -107,23 +107,23 @@ function App({ selectedIndex, setSelectedIndex }) {
               </button>
             )
           })}
-          <p className="mt-3 text-center font-brush text-[10px] tracking-[0.3em] text-[#0a0a0a]/40">
+          <p className="mt-3 hidden text-center font-brush text-[10px] tracking-[0.3em] text-[#0a0a0a]/40 md:block">
             ← scroll to turn page
           </p>
         </div>
 
         {/* The manga page */}
-        <div className="relative flex grow overflow-hidden bg-[#efece3] p-5">
+        <div className="no-scrollbar relative flex grow overflow-y-auto overflow-x-hidden bg-[#efece3] p-3 md:overflow-hidden md:p-5">
           <div
             key={selectedIndex}
-            className="animate-ink-pop flex grow overflow-hidden"
+            className="animate-ink-pop w-full overflow-visible md:flex md:grow md:flex-row md:overflow-hidden"
             style={{ transformOrigin: flip >= 0 ? 'left center' : 'right center' }}
           >
             <Outlet />
           </div>
 
           {/* page number / to-be-continued */}
-          <div className="pointer-events-none absolute bottom-2 right-6 flex items-center gap-3">
+          <div className="pointer-events-none absolute bottom-2 right-6 hidden items-center gap-3 sm:flex">
             <span className="font-brush text-sm text-[#0a0a0a]/50">
               {selectedIndex === CHAPTERS.length - 1 ? '完 END' : '続く →'}
             </span>

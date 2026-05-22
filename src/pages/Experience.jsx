@@ -21,14 +21,14 @@ function Experience({ setSelectedIndex }) {
   ]
 
   return (
-    <div className="panel relative flex grow flex-col overflow-hidden p-8">
+    <div className="panel relative flex min-h-full w-full flex-col overflow-hidden p-5 md:p-8">
       <div className="halftone-soft pointer-events-none absolute inset-0 opacity-[0.06]" />
 
       {/* Chapter header */}
-      <div className="relative z-10 flex items-center justify-between border-b-[3px] border-[#0a0a0a] pb-3">
+      <div className="relative z-10 flex flex-col items-start gap-2 border-b-[3px] border-[#0a0a0a] pb-3 md:flex-row md:items-center md:justify-between">
         <div className="flex items-baseline gap-3">
           <span className="font-brush text-sm text-[#e23636]">第三話</span>
-          <h1 className="font-sfx text-5xl tracking-wide">THE JOURNEY</h1>
+          <h1 className="font-sfx text-3xl tracking-wide md:text-5xl">THE JOURNEY</h1>
         </div>
         <span className="rotate-2 border-2 border-[#0a0a0a] bg-[#0a0a0a] px-2 py-0.5 font-sfx text-xs tracking-widest text-white">
           ORIGIN STORY
@@ -77,7 +77,7 @@ function Experience({ setSelectedIndex }) {
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-sfx text-4xl tracking-wide">
+                  <h2 className="mt-3 font-sfx text-2xl tracking-wide md:text-4xl">
                     {exp.company}
                   </h2>
                   <p className="font-brush text-sm uppercase tracking-[0.2em] text-[#0a0a0a]/60">

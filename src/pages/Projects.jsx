@@ -37,24 +37,24 @@ function Projects({ setSelectedIndex }) {
   const p = projects[sel]
 
   return (
-    <div className="grid grow grid-cols-[1.15fr_0.85fr] gap-5 overflow-hidden">
+    <div className="grid min-h-full w-full grid-cols-1 gap-4 md:grid-cols-[1.15fr_0.85fr] md:gap-5 md:overflow-hidden">
 
       {/* Featured battle panel */}
-      <div className="panel relative flex flex-col justify-between overflow-hidden p-8">
+      <div className="panel relative flex flex-col justify-between gap-5 overflow-hidden p-5 md:gap-0 md:p-8">
         <div className="speedlines pointer-events-none absolute inset-0 opacity-15" />
 
         <div className="relative flex items-center justify-between">
-          <span className="rotate-[-2deg] border-2 border-[#0a0a0a] bg-[#0a0a0a] px-3 py-1 font-sfx text-base tracking-widest text-white">
+          <span className="rotate-[-2deg] border-2 border-[#0a0a0a] bg-[#0a0a0a] px-3 py-1 font-sfx text-sm tracking-widest text-white md:text-base">
             第二話 · BATTLES FOUGHT
           </span>
-          <span className="sfx text-5xl rotate-6">{p.sfx}</span>
+          <span className="sfx text-3xl rotate-6 md:text-5xl">{p.sfx}</span>
         </div>
 
         <div className="relative">
-          <span className="font-sfx text-[120px] leading-none text-[#e23636]">
+          <span className="font-sfx text-[72px] leading-none text-[#e23636] md:text-[120px]">
             {p.number}
           </span>
-          <h2 className="-mt-3 font-sfx text-5xl tracking-wide">{p.title}</h2>
+          <h2 className="-mt-2 font-sfx text-3xl tracking-wide md:-mt-3 md:text-5xl">{p.title}</h2>
           <p className="mt-4 max-w-md font-brush text-base leading-relaxed text-[#0a0a0a]/80">
             {p.description}
           </p>
@@ -84,7 +84,7 @@ function Projects({ setSelectedIndex }) {
               key={proj.title}
               onMouseEnter={() => setSel(i)}
               onClick={() => setSel(i)}
-              className={`group relative flex grow items-center gap-4 overflow-hidden border-[3px] border-[#0a0a0a] px-5 text-left transition-all duration-200 ${
+              className={`group relative flex min-h-[72px] grow items-center gap-4 overflow-hidden border-[3px] border-[#0a0a0a] px-5 py-3 text-left transition-all duration-200 ${
                 active
                   ? '-rotate-1 bg-[#0a0a0a] text-white shadow-[6px_6px_0_#e23636]'
                   : 'bg-white shadow-[4px_4px_0_#0a0a0a] hover:-translate-x-1'

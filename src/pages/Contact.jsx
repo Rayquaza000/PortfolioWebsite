@@ -32,12 +32,12 @@ function Contact({ setSelectedIndex }) {
   )
 
   return (
-    <div className="grid grow grid-cols-[0.8fr_1.2fr] gap-5 overflow-hidden">
+    <div className="grid min-h-full w-full grid-cols-1 gap-4 md:grid-cols-[0.8fr_1.2fr] md:gap-5 md:overflow-hidden">
 
       {/* Left — narrator bubble */}
-      <div className="panel relative flex flex-col justify-between overflow-hidden p-7">
+      <div className="panel relative flex flex-col justify-between gap-6 overflow-hidden p-5 md:gap-0 md:p-7">
         <div className="speedlines pointer-events-none absolute inset-0 opacity-15" />
-        <span className="rotate-[-2deg] self-start border-2 border-[#0a0a0a] bg-[#0a0a0a] px-3 py-1 font-sfx text-base tracking-widest text-white">
+        <span className="rotate-[-2deg] self-start border-2 border-[#0a0a0a] bg-[#0a0a0a] px-3 py-1 font-sfx text-sm tracking-widest text-white md:text-base">
           最終話 · SEND WORD
         </span>
 
@@ -49,7 +49,7 @@ function Contact({ setSelectedIndex }) {
           </p>
         </div>
 
-        <span className="sfx self-end text-5xl rotate-[-6deg]">
+        <span className="sfx self-end text-3xl rotate-[-6deg] md:text-5xl">
           {sent ? 'SENT!!' : 'WRITE!!'}
         </span>
       </div>
@@ -57,12 +57,12 @@ function Contact({ setSelectedIndex }) {
       {/* Right — the message panel */}
       <form
         onSubmit={handleSubmit}
-        className="panel relative flex flex-col overflow-hidden p-8"
+        className="panel relative flex flex-col overflow-hidden p-5 md:p-8"
       >
         <div className="halftone-soft pointer-events-none absolute inset-0 opacity-[0.05]" />
 
         <div className="relative flex items-center justify-between border-b-[3px] border-[#0a0a0a] pb-3">
-          <h1 className="font-sfx text-5xl tracking-wide">CONTACT</h1>
+          <h1 className="font-sfx text-3xl tracking-wide md:text-5xl">CONTACT</h1>
           <div className="flex h-14 w-12 rotate-3 flex-col items-center justify-center border-[3px] border-[#0a0a0a] bg-white text-center">
             <span className="font-brush text-[9px] tracking-widest">PUNE</span>
             <span className="font-sfx text-lg text-[#e23636]">✺</span>
@@ -100,7 +100,7 @@ function Contact({ setSelectedIndex }) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Dear Pratik,"
-            className="mt-3 w-full grow resize-none border-[3px] border-[#0a0a0a] bg-white p-4 font-manga text-[15px] font-medium leading-relaxed text-[#0a0a0a] placeholder-[#0a0a0a]/35 shadow-[inset_3px_3px_0_rgba(0,0,0,0.06)] outline-none"
+            className="mt-3 min-h-[160px] w-full grow resize-none border-[3px] border-[#0a0a0a] bg-white p-4 font-manga text-[15px] font-medium leading-relaxed text-[#0a0a0a] placeholder-[#0a0a0a]/35 shadow-[inset_3px_3px_0_rgba(0,0,0,0.06)] outline-none"
           />
 
           <div className="mt-5 flex items-end justify-between">
